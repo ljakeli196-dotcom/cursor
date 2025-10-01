@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindor - Hero Section</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            text-decoration: none;
+            font-weight: 600;
+            color: #1a2332;
+            transition: opacity 0.2s ease;
+        }
+
+        .logo:hover {
+            opacity: 0.7;
+        }
+
+        .logo-grass {
+            margin-right: 4px;
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 36px;
+            position: relative;
+        }
+
+        .logo-grass::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -2px;
+            right: -2px;
+            height: 2px;
+            background: #8B4513;
+            border-radius: 1px;
+        }
+
+        .grass-blade {
+            width: 8px;
+            background: linear-gradient(to top, #4a7c59, #7cd3c2);
+            border-radius: 4px 4px 0 0;
+            transform-origin: bottom center;
+            animation: grassGrow 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .grass-blade::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            border-radius: inherit;
+            transform-origin: bottom center;
+        }
+
+        .grass-blade:nth-child(1) {
+            height: 32px;
+            animation-delay: 0s;
+            animation-duration: 4s;
+        }
+
+        .grass-blade:nth-child(2) {
+            height: 36px;
+            animation-delay: 0.8s;
+            animation-duration: 3.5s;
+        }
+
+        .grass-blade:nth-child(3) {
+            height: 30px;
+            animation-delay: 1.2s;
+            animation-duration: 4.2s;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            color: #1a2332;
+        }
+
+        @keyframes grassGrow {
+            0% { 
+                transform: rotate(-3deg) scaleX(0.9);
+                opacity: 0.9;
+            }
+            25% { 
+                transform: rotate(-12deg) scaleX(0.7);
+                opacity: 1;
+            }
+            50% { 
+                transform: rotate(-6deg) scaleX(0.8);
+                opacity: 0.95;
+            }
+            75% { 
+                transform: rotate(-15deg) scaleX(0.6);
+                opacity: 1;
+            }
+            100% { 
+                transform: rotate(-8deg) scaleX(0.75);
+                opacity: 0.92;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #5a6c7d;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #1a2332;
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding-top: 80px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 800px 600px at 50% 50%, 
+                    rgba(255, 215, 0, 0.15) 0%, 
+                    rgba(124, 211, 194, 0.1) 30%, 
+                    rgba(255, 215, 0, 0.05) 60%,
+                    transparent 100%);
+            opacity: 0;
+            animation: heroGlow 24s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .hero-title {
+            font-size: 36px;
+            font-weight: 400;
+            color: #1a2332;
+            line-height: 1.3;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-title .small-text {
+            font-size: 30px;
+            font-weight: 400;
+        }
+
+        .hero-title .mid-text {
+            font-size: 36px;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .hero-title .large-text {
+            font-size: 42px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #7cd3c2, #5fb3a3);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(124, 211, 194, 0.3);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.6), rgba(124, 211, 194, 0.8));
+            box-shadow: 
+                0 8px 24px rgba(255, 215, 0, 0.3),
+                0 0 15px rgba(124, 211, 194, 0.3);
+        }
+
+        /* Auto-Animating Harmony Container */
+        .harmony-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(124, 211, 194, 0.05);
+            border: 1px solid rgba(124, 211, 194, 0.05);
+            position: relative;
+        }
+
+        .harmony-visualization {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        /* Mind Circle - Enhanced approximation animation */
+        .mind-circle {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            will-change: transform, opacity;
+            animation: mindJourney 24s ease-in-out infinite;
+        }
+
+        /* Body Circle - Enhanced approximation animation */
+        .body-circle {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            will-change: transform, opacity;
+            animation: bodyJourney 24s ease-in-out infinite;
+        }
+
+        /* Enhanced mind journey with gradual color momentum */
+        @keyframes mindJourney {
+            /* Stage 1: Dysregulation (0-33.33%) - muted, desaturated, cool */
+            0%, 5% {
+                background: radial-gradient(circle at 40% 30%, rgba(200, 210, 220, 0.3), rgba(160, 180, 190, 0.4));
+                transform: translate(-65px, -35px) scale(0.85);
+                opacity: 0.4;
+                box-shadow: 0 0 15px rgba(160, 180, 190, 0.2);
+            }
+            16.66% {
+                background: radial-gradient(circle at 40% 30%, rgba(190, 200, 210, 0.35), rgba(150, 170, 185, 0.45));
+                transform: translate(-70px, -30px) scale(1.05);
+                opacity: 0.5;
+                box-shadow: 0 0 18px rgba(150, 170, 185, 0.25);
+            }
+            33.33% {
+                background: radial-gradient(circle at 40% 30%, rgba(185, 195, 205, 0.4), rgba(145, 165, 180, 0.5));
+                transform: translate(-60px, -40px) scale(0.85);
+                opacity: 0.45;
+                box-shadow: 0 0 20px rgba(145, 165, 180, 0.3);
+            }
+
+            /* Stage 2: Recovery begins (33.33-66.66%) - subtle warmth emerges */
+            40% {
+                background: radial-gradient(circle at 40% 30%, rgba(200, 210, 190, 0.5), rgba(124, 180, 170, 0.6));
+                transform: translate(-45px, -25px) scale(0.92);
+                opacity: 0.65;
+                box-shadow: 0 0 30px rgba(180, 200, 150, 0.35);
+            }
+            50% {
+                background: radial-gradient(circle at 40% 30%, rgba(220, 225, 180, 0.6), rgba(124, 190, 175, 0.7));
+                transform: translate(-28px, -16px) scale(1.02);
+                opacity: 0.72;
+                box-shadow: 0 0 45px rgba(200, 215, 160, 0.4);
+            }
+            60% {
+                background: radial-gradient(circle at 35% 30%, rgba(235, 230, 170, 0.7), rgba(124, 200, 180, 0.75));
+                transform: translate(-18px, -10px) scale(0.96);
+                opacity: 0.78;
+                box-shadow: 0 0 60px rgba(220, 225, 140, 0.45);
+            }
+            66.66% {
+                background: radial-gradient(circle at 35% 30%, rgba(245, 235, 160, 0.8), rgba(124, 205, 185, 0.8));
+                transform: translate(-12px, -6px) scale(0.98);
+                opacity: 0.82;
+                box-shadow: 0 0 75px rgba(235, 225, 130, 0.5);
+            }
+
+            /* Stage 3: Perfect harmony (66.66-100%) - full golden-green symphony */
+            70% {
+                background: radial-gradient(circle at 30% 30%, rgba(255, 245, 140, 0.85), rgba(124, 211, 194, 0.9));
+                transform: translate(-8px, -4px) scale(1.0);
+                opacity: 0.87;
+                box-shadow: 0 0 90px rgba(250, 235, 120, 0.55);
+            }
+            75% {
+                background: radial-gradient(circle at 30% 30%, rgba(255, 240, 120, 0.9), rgba(124, 211, 194, 0.95));
+                transform: translate(-5px, -2px) scale(1.05);
+                opacity: 0.92;
+                box-shadow: 0 0 110px rgba(255, 230, 100, 0.6);
+            }
+            80% {
+                background: radial-gradient(circle at 30% 30%, rgba(255, 235, 100, 0.95), rgba(124, 211, 194, 1));
+                transform: translate(-2px, -1px) scale(1.08);
+                opacity: 0.96;
+                box-shadow: 0 0 130px rgba(255, 225, 80, 0.65);
+            }
+            85% {
+                background: radial-gradient(circle at 30% 30%, rgba(255, 230, 80, 1), rgba(124, 211, 194, 1));
+                transform: translate(-1px, -0.5px) scale(1.10);
+                opacity: 0.98;
+                box-shadow: 0 0 150px rgba(255, 220, 60, 0.7);
+            }
+            90%, 100% {
+                background: radial-gradient(circle at 30% 30%, rgba(255, 225, 60, 1), rgba(124, 211, 194, 1));
+                transform: translate(0px, 0px) scale(1.08);
+                opacity: 1;
+                box-shadow: 
+                    0 0 80px rgba(255, 215, 0, 0.9), 
+                    0 0 160px rgba(255, 215, 0, 0.7), 
+                    0 0 240px rgba(255, 215, 0, 0.5),
+                    0 0 320px rgba(124, 211, 194, 0.8),
+                    0 0 400px rgba(124, 211, 194, 0.6),
+                    0 0 500px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        /* Enhanced body journey with gradual color momentum */
+        @keyframes bodyJourney {
+            /* Stage 1: Dysregulation (0-33.33%) - muted, desaturated, cool */
+            0%, 5% {
+                background: radial-gradient(circle at 60% 70%, rgba(190, 200, 210, 0.25), rgba(150, 170, 185, 0.35));
+                transform: translate(65px, 35px) scale(1.1);
+                opacity: 0.35;
+                box-shadow: 0 0 12px rgba(150, 170, 185, 0.15);
+            }
+            16.66% {
+                background: radial-gradient(circle at 60% 70%, rgba(180, 190, 200, 0.3), rgba(140, 160, 175, 0.4));
+                transform: translate(70px, 30px) scale(0.8);
+                opacity: 0.45;
+                box-shadow: 0 0 15px rgba(140, 160, 175, 0.2);
+            }
+            33.33% {
+                background: radial-gradient(circle at 60% 70%, rgba(175, 185, 195, 0.35), rgba(135, 155, 170, 0.45));
+                transform: translate(60px, 40px) scale(1.05);
+                opacity: 0.4;
+                box-shadow: 0 0 18px rgba(135, 155, 170, 0.25);
+            }
+
+            /* Stage 2: Recovery begins (33.33-66.66%) - subtle warmth emerges */
+            40% {
+                background: radial-gradient(circle at 60% 70%, rgba(190, 200, 180, 0.45), rgba(124, 175, 165, 0.55));
+                transform: translate(45px, 25px) scale(0.94);
+                opacity: 0.6;
+                box-shadow: 0 0 25px rgba(170, 190, 140, 0.3);
+            }
+            50% {
+                background: radial-gradient(circle at 60% 70%, rgba(210, 215, 170, 0.55), rgba(124, 185, 170, 0.65));
+                transform: translate(28px, 16px) scale(1.01);
+                opacity: 0.68;
+                box-shadow: 0 0 40px rgba(190, 205, 150, 0.35);
+            }
+            60% {
+                background: radial-gradient(circle at 65% 70%, rgba(225, 220, 160, 0.65), rgba(124, 195, 175, 0.7));
+                transform: translate(18px, 10px) scale(0.95);
+                opacity: 0.74;
+                box-shadow: 0 0 55px rgba(210, 215, 130, 0.4);
+            }
+            66.66% {
+                background: radial-gradient(circle at 65% 70%, rgba(235, 225, 150, 0.75), rgba(124, 200, 180, 0.75));
+                transform: translate(12px, 6px) scale(0.97);
+                opacity: 0.78;
+                box-shadow: 0 0 70px rgba(225, 215, 120, 0.45);
+            }
+
+            /* Stage 3: Perfect harmony (66.66-100%) - full golden-green symphony */
+            70% {
+                background: radial-gradient(circle at 70% 70%, rgba(245, 235, 130, 0.8), rgba(124, 211, 194, 0.85));
+                transform: translate(8px, 4px) scale(0.99);
+                opacity: 0.83;
+                box-shadow: 0 0 85px rgba(240, 225, 110, 0.5);
+            }
+            75% {
+                background: radial-gradient(circle at 70% 70%, rgba(250, 230, 110, 0.85), rgba(124, 211, 194, 0.9));
+                transform: translate(5px, 2px) scale(1.04);
+                opacity: 0.88;
+                box-shadow: 0 0 105px rgba(245, 220, 90, 0.55);
+            }
+            80% {
+                background: radial-gradient(circle at 70% 70%, rgba(255, 225, 90, 0.9), rgba(124, 211, 194, 0.95));
+                transform: translate(2px, 1px) scale(1.07);
+                opacity: 0.92;
+                box-shadow: 0 0 125px rgba(250, 215, 70, 0.6);
+            }
+            85% {
+                background: radial-gradient(circle at 70% 70%, rgba(255, 220, 70, 0.95), rgba(124, 211, 194, 0.98));
+                transform: translate(1px, 0.5px) scale(1.09);
+                opacity: 0.94;
+                box-shadow: 0 0 145px rgba(255, 210, 50, 0.65);
+            }
+            90%, 100% {
+                background: radial-gradient(circle at 70% 70%, rgba(255, 215, 50, 1), rgba(124, 211, 194, 0.95));
+                transform: translate(0px, 0px) scale(1.08);
+                opacity: 0.95;
+                box-shadow: 
+                    0 0 80px rgba(255, 215, 0, 0.8), 
+                    0 0 160px rgba(255, 215, 0, 0.6), 
+                    0 0 240px rgba(255, 215, 0, 0.4),
+                    0 0 320px rgba(124, 211, 194, 0.7),
+                    0 0 400px rgba(124, 211, 194, 0.5),
+                    0 0 500px rgba(255, 215, 0, 0.3);
+            }
+        }
+
+        .harmony-labels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .mind-label, .body-label {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-left: 4px solid #7cd3c2;
+        }
+
+        .mind-label {
+            top: 50px;
+            left: 50px;
+            animation: mindLabelJourney 24s ease-in-out infinite;
+        }
+
+        .body-label {
+            bottom: 50px;
+            right: 50px;
+            animation: bodyLabelJourney 24s ease-in-out infinite;
+        }
+
+        /* Enhanced label approximation */
+        @keyframes mindLabelJourney {
+            /* Stage 1: Dysregulation - stay in original position */
+            0%, 33.33% { 
+                transform: translate(0, 0);
+                opacity: 0.8;
+            }
+            /* Stage 2: Recovery - gradual movement */
+            40% {
+                transform: translate(15px, 15px);
+                opacity: 0.85;
+            }
+            50% {
+                transform: translate(35px, 35px);
+                opacity: 0.9;
+            }
+            60% {
+                transform: translate(55px, 55px);
+                opacity: 0.93;
+            }
+            /* Stage 3: Harmony - approach from left side of center */
+            70% {
+                transform: translate(68px, 68px);
+                opacity: 0.95;
+            }
+            80% {
+                transform: translate(76px, 76px);
+                opacity: 0.97;
+            }
+            90%, 100% { 
+                transform: translate(45px, 65px);
+                opacity: 1;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+                z-index: 10;
+            }
+        }
+
+        @keyframes bodyLabelJourney {
+            /* Stage 1: Dysregulation - stay in original position */
+            0%, 33.33% { 
+                transform: translate(0, 0);
+                opacity: 0.8;
+            }
+            /* Stage 2: Recovery - gradual movement */
+            40% {
+                transform: translate(-15px, -15px);
+                opacity: 0.85;
+            }
+            50% {
+                transform: translate(-35px, -35px);
+                opacity: 0.9;
+            }
+            60% {
+                transform: translate(-55px, -55px);
+                opacity: 0.93;
+            }
+            /* Stage 3: Harmony - approach from right side of center */
+            70% {
+                transform: translate(-68px, -68px);
+                opacity: 0.95;
+            }
+            80% {
+                transform: translate(-76px, -76px);
+                opacity: 0.97;
+            }
+            90%, 100% { 
+                transform: translate(-45px, -65px);
+                opacity: 1;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+                z-index: 10;
+            }
+        }
+
+        /* Auto-updating progress bar - 24 seconds */
+        .progress-container {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, rgba(124, 211, 194, 0.4), rgba(124, 211, 194, 0.7), rgba(124, 211, 194, 1));
+            border-radius: 3px;
+            width: 0%;
+            animation: progressFill 24s linear infinite;
+        }
+
+        @keyframes progressFill {
+            0% { width: 0%; }
+            33.33% { width: 33.33%; }
+            66.66% { width: 66.66%; }
+            100% { width: 100%; }
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            color: #333;
+            font-weight: 600;
+            transform: scale(1.05);
+        }
+
+        /* Auto-updating status */
+        .harmony-status {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .status-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .status-quote {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #666;
+            font-style: italic;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 30px;
+            }
+            
+            .hero-text {
+                order: 2;
+                align-items: center;
+                text-align: center;
+                margin-bottom: 40px;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+                margin-bottom: 24px;
+            }
+            
+            .harmony-container {
+                order: 1;
+                margin: 0 auto;
+                padding: 30px 20px;
+            }
+            
+            .harmony-visualization {
+                width: 260px;
+                height: 260px;
+                margin-bottom: 20px;
+            }
+            
+            .mind-circle, .body-circle {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .progress-container {
+                margin-bottom: 20px;
+            }
+            
+            .harmony-status {
+                margin-bottom: 20px;
+            }
+            
+            .status-title {
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+            
+            .status-quote {
+                font-size: 14px;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section {
+                height: auto;
+                min-height: 100vh;
+                padding: 60px 0;
+            }
+            
+            .hero-content {
+                padding: 0 20px;
+            }
+            
+            .harmony-visualization {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .mind-circle, .body-circle {
+                width: 90px;
+                height: 90px;
+            }
+        }
+
+        @keyframes heroGlow {
+            /* Stage 1: Dysregulation - muted, cool background */
+            0%, 33.33% {
+                opacity: 0;
+                background: 
+                    radial-gradient(ellipse 400px 300px at 50% 50%, 
+                        rgba(180, 190, 200, 0.08) 0%, 
+                        rgba(160, 170, 185, 0.05) 30%, 
+                        transparent 60%);
+            }
+            /* Stage 2: Recovery - subtle warmth begins */
+            40% {
+                opacity: 0.2;
+                background: 
+                    radial-gradient(ellipse 500px 400px at 50% 50%, 
+                        rgba(220, 225, 180, 0.12) 0%, 
+                        rgba(180, 200, 170, 0.08) 30%, 
+                        rgba(200, 210, 160, 0.04) 60%,
+                        transparent 80%);
+            }
+            50% {
+                opacity: 0.35;
+                background: 
+                    radial-gradient(ellipse 600px 450px at 50% 50%, 
+                        rgba(235, 230, 160, 0.15) 0%, 
+                        rgba(200, 215, 150, 0.1) 30%, 
+                        rgba(220, 225, 140, 0.06) 60%,
+                        transparent 80%);
+            }
+            66.66% {
+                opacity: 0.5;
+                background: 
+                    radial-gradient(ellipse 700px 500px at 50% 50%, 
+                        rgba(245, 235, 140, 0.18) 0%, 
+                        rgba(124, 200, 180, 0.12) 30%, 
+                        rgba(235, 225, 120, 0.08) 60%,
+                        transparent 80%);
+            }
+            /* Stage 3: Full golden-green symphony */
+            75% {
+                opacity: 0.7;
+                background: 
+                    radial-gradient(ellipse 750px 550px at 50% 50%, 
+                        rgba(255, 240, 120, 0.2) 0%, 
+                        rgba(124, 211, 194, 0.15) 30%, 
+                        rgba(250, 230, 100, 0.1) 60%,
+                        transparent 80%);
+            }
+            85% {
+                opacity: 0.85;
+                background: 
+                    radial-gradient(ellipse 800px 600px at 50% 50%, 
+                        rgba(255, 230, 80, 0.22) 0%, 
+                        rgba(124, 211, 194, 0.18) 30%, 
+                        rgba(255, 220, 60, 0.12) 60%,
+                        transparent 80%);
+            }
+            90%, 100% {
+                opacity: 1;
+                transform: scale(1.2);
+                background: 
+                    radial-gradient(ellipse 850px 650px at 50% 50%, 
+                        rgba(255, 215, 0, 0.25) 0%, 
+                        rgba(124, 211, 194, 0.2) 30%, 
+                        rgba(255, 215, 0, 0.15) 60%,
+                        rgba(124, 211, 194, 0.08) 80%,
+                        transparent 100%);
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            .mind-circle, .body-circle {
+                animation: none !important;
+                transform: translate(0px, 0px) scale(1.05) !important;
+                opacity: 1 !important;
+                background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(124, 211, 194, 1)) !important;
+                box-shadow: 0 0 30px rgba(124, 211, 194, 0.4) !important;
+            }
+            
+            .progress-fill {
+                animation: none !important;
+                width: 100% !important;
+            }
+            
+            .status-title::after {
+                content: "სინქრონი";
+            }
+            
+            .status-quote::after {
+                content: "თქვენი ბუნებრივი მდგომარეობა";
+            }
+        }
+    </style>
+    <meta name="color-scheme" content="light only">
+    <meta name="description" content="Mindor — აღმოაჩინე შენი გონება-სხეულის ჰარმონიის დონე.">
+</head>
+<body>
+    <div class="navigation" role="navigation" aria-label="Primary">
+        <div class="nav-content">
+            <a href="#" class="logo" aria-label="Mindor Home">
+                <div class="logo-grass" aria-hidden="true">
+                    <div class="grass-blade"></div>
+                    <div class="grass-blade"></div>
+                    <div class="grass-blade"></div>
+                </div>
+                <span class="logo-text">indor</span>
+            </a>
+            <div class="nav-links">
+                <a href="#how" class="nav-link">როგორ მუშაობს</a>
+                <a href="#about" class="nav-link">შესახებ</a>
+                <a href="#contact" class="nav-link">კონტაქტი</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <div class="harmony-container">
+                <div class="harmony-visualization" aria-hidden="true">
+                    <div class="mind-circle"></div>
+                    <div class="body-circle"></div>
+                    
+                    <div class="harmony-labels">
+                        <div class="mind-label" id="mindLabel">გონება</div>
+                        <div class="body-label" id="bodyLabel">სხეული</div>
+                    </div>
+                </div>
+
+                <div class="progress-container" aria-label="Progress over phases">
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-steps" aria-hidden="false">
+                        <div class="step" id="step-0">დესინქრონი</div>
+                        <div class="step" id="step-1">აღდგენა</div>
+                        <div class="step" id="step-2">სინქრონი</div>
+                    </div>
+                </div>
+                
+                <div class="harmony-status" aria-live="polite" aria-atomic="true">
+                    <h3 class="status-title" id="statusTitle">დესინქრონი</h3>
+                    <p class="status-quote" id="statusQuote">
+                        "დილით უკვე დაღლილი ვიღვიძებ..."
+                    </p>
+                </div>
+            </div>
+            
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="small-text">აღმოაჩინე შენი</span><br>
+                    <span class="mid-text">გონება-სხეულის</span> <span class="large-text">ჰარმონიის დონე</span>
+                </h1>
+                <a href="#start" class="cta-button" role="button">აღმოჩენის დაწყება</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-updating status text - SYNCHRONIZED WITH 24 SECOND ANIMATION
+        const statusTitle = document.getElementById('statusTitle');
+        const statusQuote = document.getElementById('statusQuote');
+        const steps = document.querySelectorAll('.step');
+
+        const phases = [
+            {
+                title: 'დესინქრონი',
+                quote: '\"დილით უკვე დაღლილი ვიღვიძებ. ჩემი სხეული დამძიმებულია, ხოლო გონება მოუსვენარი...\"',
+                step: 0
+            },
+            {
+                title: 'აღდგენა',
+                quote: '\"თავს უკეთ ვგრძნობ. ცოტა დავმშვიდდი. ჩემი აზრები დასუფთავდა, და ენერგიაც ამიმაღლდა...\"',
+                step: 1
+            },
+            {
+                title: 'სინქრონი',
+                quote: '\"ვგრძნობ, რომ სიცოცხლის ენერგია დამიბრუნდა. ერთი სული მაქვს ყოველი დღის დაწყების...\"',
+                step: 2
+            }
+        ];
+
+        let currentPhase = 0;
+        const PHASE_DURATION = 8000; // 8 seconds per phase (24 seconds total / 3 phases)
+        let intervalId = null;
+
+        function setActiveStep(stepIndex) {
+            steps.forEach((step, index) => {
+                step.classList.toggle('active', index === stepIndex);
+            });
+        }
+
+        function updateStatus() {
+            const phase = phases[currentPhase];
+            
+            // Update text with fade effect
+            statusTitle.style.opacity = '0';
+            statusQuote.style.opacity = '0';
+            
+            setTimeout(() => {
+                statusTitle.textContent = phase.title;
+                statusQuote.textContent = phase.quote;
+                statusTitle.style.opacity = '1';
+                statusQuote.style.opacity = '1';
+            }, 300);
+            
+            // Update active step
+            setActiveStep(phase.step);
+            
+            // Move to next phase
+            currentPhase = (currentPhase + 1) % phases.length;
+        }
+
+        // Add CSS transitions for smooth fading
+        statusTitle.style.transition = 'opacity 0.3s ease';
+        statusQuote.style.transition = 'opacity 0.3s ease';
+
+        // Reduced motion handling for JS as well
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function startCycle() {
+            if (intervalId !== null) return;
+            intervalId = setInterval(updateStatus, PHASE_DURATION);
+        }
+
+        function stopCycle() {
+            if (intervalId !== null) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        }
+
+        function showFinalHarmony() {
+            const finalPhaseIndex = 2;
+            currentPhase = finalPhaseIndex;
+            const phase = phases[finalPhaseIndex];
+            statusTitle.textContent = phase.title;
+            statusQuote.textContent = phase.quote;
+            setActiveStep(finalPhaseIndex);
+            statusTitle.style.opacity = '1';
+            statusQuote.style.opacity = '1';
+        }
+
+        // Start the cycle and sync with animation - ensure perfect sync
+        if (prefersReducedMotion) {
+            showFinalHarmony();
+        } else {
+            updateStatus(); // Show first phase immediately
+            startCycle();
+        }
+
+        // Performance optimization - pause when not visible
+        const harmonyContainer = document.querySelector('.harmony-container');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const animations = entry.target.querySelectorAll('.mind-circle, .body-circle, .progress-fill');
+                if (entry.isIntersecting) {
+                    animations.forEach(el => {
+                        el.style.animationPlayState = 'running';
+                    });
+                    if (!prefersReducedMotion) startCycle();
+                } else {
+                    animations.forEach(el => {
+                        el.style.animationPlayState = 'paused';
+                    });
+                    stopCycle();
+                }
+            });
+        });
+
+        if (!prefersReducedMotion) {
+            observer.observe(harmonyContainer);
+        }
+
+        // Pause interval when tab is hidden (battery/perf)
+        document.addEventListener('visibilitychange', () => {
+            if (prefersReducedMotion) return;
+            if (document.hidden) {
+                stopCycle();
+            } else {
+                startCycle();
+            }
+        });
+    </script>
+</body>
+</html>
